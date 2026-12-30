@@ -17,7 +17,7 @@ REGLAS = [
       r"account.{0,30}(suspended|locked|limited)", r"accion(es)? legal(es)?"]),
     ("credenciales", 25, "Pide datos o que inicies sesión",
      "Ninguna empresa seria pide contraseñas, PIN o códigos por correo.",
-     [r"(verifi|confirm|actualiz|valid|introdu)\w*.{0,40}(contrasena|clave|datos|identidad|tarjeta|cuenta|pin\b)",
+     [r"(verifi|confirm|actualiz|valid|introdu)\w*.{0,40}(contrasena|clave|identidad|tarjeta|pin\b|(tu|su)s? (datos|cuenta))",
       r"codigo (sms|de verificacion)", r"(verify|confirm|update).{0,30}(password|account|identity)"]),
     ("dinero", 15, "Pide un pago o habla de un cobro",
      "Los pagos pequeños (aduanas, envíos) se usan para robar la tarjeta.",
