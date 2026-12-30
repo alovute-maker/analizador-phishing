@@ -3,6 +3,17 @@
 Pegas un correo, un SMS o un enlace y te dice el **riesgo (0-100)**, **por qué** y **qué hacer**.
 Funciona sin conexión: no abre los enlaces, no guarda los mensajes y no necesita claves de API.
 
+![Resultado de un correo de ejemplo](docs/captura.png)
+
+Práctica 1 del Máster en Ciberseguridad & IA (Evolve). Desarrollada con ayuda de Claude.
+
+## Qué mira
+
+- **Enlaces:** a dónde van de verdad, si imitan a una marca o si no coinciden con el remitente.
+- **Remitente:** nombre y dirección, SPF, DKIM y DMARC.
+- **Texto:** prisas, amenazas, pagos y petición de datos.
+- **Adjuntos:** programas disfrazados de documentos.
+
 ## Instalar y ejecutar
 
 Necesitas Python 3.10 o superior.
