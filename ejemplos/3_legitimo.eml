@@ -1,0 +1,9 @@
+From: "Laura Pérez" <laura@clase.example>
+To: alumno@clase.example
+Subject: Apuntes del jueves
+Authentication-Results: mx.clase.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hola, te paso los apuntes de la clase: https://apuntes.clase.example/redes
+Nos vemos el lunes.

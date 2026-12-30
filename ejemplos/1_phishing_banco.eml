@@ -1,0 +1,11 @@
+From: "Banco Ejemplo" <avisos@banc0ejemplo-seguro.example>
+Reply-To: soporte@otro-dominio.example
+To: alumno@clase.example
+Subject: URGENTE: tu cuenta será bloqueada
+Authentication-Results: mx.clase.example; spf=fail; dkim=none; dmarc=fail
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<p>EJEMPLO DE CLASE, marca inventada.</p>
+<p>Estimado cliente: tu cuenta ha sido bloqueada. Confirma tus datos en 24 horas.</p>
+<a href="http://192.0.2.10/acceso">https://www.bancoejemplo.example</a>

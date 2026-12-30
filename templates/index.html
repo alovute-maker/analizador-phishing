@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analizador de phishing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<main>
+  <h1>Analizador de phishing</h1>
+  <p>Pega un correo, un SMS o un enlace. No se abre ningún enlace ni se guarda nada.</p>
+  <form method="post" action="/" enctype="multipart/form-data">
+    <label for="entrada">Mensaje o enlace</label>
+    <textarea id="entrada" name="entrada" rows="10" spellcheck="false">{{ entrada }}</textarea>
+    <label for="archivo">O sube un correo (.eml)</label>
+    <input id="archivo" type="file" name="archivo" accept=".eml,.txt">
+    <button>Analizar</button>
+  </form>
+  <p class="ejemplos">Ejemplos inventados:
+    {% for e in ejemplos %}<a href="/?ejemplo={{ e }}">{{ e.replace('_', ' ') }}</a>{% endfor %}
+  </p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  {% if r %}
+  <section class="resultado {{ r.nivel }}">
+    <h2>Riesgo {{ r.nivel }} <span>{{ r.puntos }}/100</span></h2>
+    <progress max="100" value="{{ r.puntos }}">{{ r.puntos }}</progress>
+    <p>Revisado: {{ r.num_enlaces }} enlace(s) y {{ r.num_adjuntos }} adjunto(s).</p>
+    <h3>Qué hacer</h3>
+    <ul>{% for c in r.consejos %}<li>{{ c }}</li>{% endfor %}</ul>
+    {% if r.destinos %}
+    <h3>A dónde llevan los enlaces</h3>
+    <ul class="destinos">
+      {% for d in r.destinos[:10] %}<li><strong>{{ d.dominio }}</strong><code>{{ d.url }}</code></li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if r.indicios %}
+    <h3>Por qué</h3>
+    {% for i in r.indicios %}
+    <article>
+      <h4>{{ i.titulo }} <span>+{{ i.puntos }}</span></h4>
+      <p>{{ i.explicacion }}</p>
+      {% for e in i.evidencias[:5] %}<code>{{ e }}</code>{% endfor %}
+    </article>
+    {% endfor %}
+    {% endif %}
+    <form method="post" action="/informe">
+      <input type="hidden" name="entrada" value="{{ entrada }}">
+      <button>Descargar informe (.txt)</button>
+    </form>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>
